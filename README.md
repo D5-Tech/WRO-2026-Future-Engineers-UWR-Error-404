@@ -170,36 +170,79 @@ We have designed this project so that any student or judge can replicate our wor
 
 
 
-| Component | Quantity | Price (INR) | Supplier / Exact Purchase Link |
+XL4015 5A DC-DC Buck Step Down Adjustable Power Supply Module -89/-
 
-| --- | --- | --- | --- |
+https://robu.in/product/xl4015-5a-dc-dc-step-down-adjustable-power-supply-buck-module-led-with-heatsink/
 
-| \*\*XL4015 5A DC-DC Buck Step Down Power Supply\*\* | 2 | 89 | \[Robu.in Link](https://robu.in/product/xl4015-5a-dc-dc-step-down-adjustable-power-supply-buck-module-led-with-heatsink/) |
+LG INR18650MJ1 3400mAh (3c) LI-ION BATTERY- 392/-
 
-| \*\*LG INR18650MJ1 3400mAh (3c) Li-Ion Battery\*\* | 2 | 392 | \[Robu.in Link](https://robu.in/product/lg-18650-mj1-3400mah-3c-li-ion-battery/) |
+https://robu.in/product/lg-18650-mj1-3400mah-3c-li-ion-battery/
 
-| \*\*5 in 1 Aluminum Heat Sink Set for Pi 5\*\* | 1 | 79 | \[Robu.in Link](https://robu.in/product/5-in-1-aluminum-heat-sink-set-for-raspberry-pi-5/) |
 
-| \*\*MINI560 DC 5V 5A Step-Down Stabilized Module\*\* | 1 | 91 | \[Robu.in Link](https://robu.in/product/mini560-dc-5v-5a-step-down-stabilized-module/) |
 
-| \*\*TT Motor - N25 6V 550RPM With Encoder (D Shaft)\*\* | 1 | 583 | \[Robu.in Link](https://robu.in/product/n25-6v-550rpm-metal-gear-motor-with-encoder-d-type-shaft/) |
+5 in 1 Aluminum Heat Sink Set for Raspberry Pi 5 - 79/-
 
-| \*\*18AWG Single Core Teflon Wire (Red)\*\* | 1 | 48 | \[Robu.in Link](https://robu.in/product/18awg-single-core-teflon-wire-red-high-temperature/) |
+https://robu.in/product/5-in-1-aluminum-heat-sink-set-for-raspberry-pi-5/
 
-| \*\*UL1007 22AWG PVC Electronic Wire (Green)\*\* | 1 | 10 | \[Robu.in Link](https://robu.in/product/ul1007-22awg-pvc-electronic-wire-green/) |
 
-| \*\*Aluminum Heatsink Kit for Raspberry Pi\*\* | 1 | 18 | \[FlyRobo Link](https://www.flyrobo.in/aluminum-heatsink-kit-for-raspberry-pi?search=Aluminum%20Heatsink%20Kit%20for%20Raspberry%20Pi\&description=true) |
 
-| \*\*2S 7.4V/8.4V 20A 18650 Lithium BMS (Balanced)\*\* | 1 | 70 | \[FlyRobo Link](https://www.flyrobo.in/2s-7.4v-8.4v-20a-18650-lithium-battery-protection-board-with-balanced-version) |
+MINI560 DC 5V 5A, Step-Down Stabilized Module - 91/-
 
-| \*\*PBS-110 Push Button Switch (Green)\*\* | 1 | 16 | \[FlyRobo Link](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green?search=PBS-110%20Push%20Button%20Switch%20Press%20Through%20-%20Green\&description=true) |
+https://robu.in/product/mini560-dc-5v-5a-step-down-stabilized-module/
 
-| \*\*Silicone Gasket Thermal Conductivity (100x22x1mm)\*\* | 1 | 68 | \[FlyRobo Link](https://www.flyrobo.in/silicone-gasket-with-high-thermal-conductivity?search=Silicone%20Gasket%20with%20High%20Thermal%20Conductivity%20-%20100x22x1mm\&description=true) |
 
-| \*\*2 String Buck-Boost Fast Charging Module\*\* | 1 | 160 | \[FlyRobo Link](https://www.flyrobo.in/2string-buck-boost-fast-charging-module?search=2%20String%20Buck-boost%20Fast%20Charging%20Module\&description=true) |
 
-| \*\*2S 18650 Lithium Battery Capacity Display Module\*\* | 1 | 127 | \[FlyRobo Link](https://www.google.com/search?q=https://www.flyrobo.in/2s-18650-lithium-battery-capacity-display-module%3Fsearch%3D2S%252018650%2520Lithium%2520Battery%2520Capacity%2520Display%2520Module%26description%3Dtrue) |
+TT Motor - N25 6V 550RPM Metal Gear Motor With Encoder D Type Shaft - 583/-
 
+https://robu.in/product/n25-6v-550rpm-metal-gear-motor-with-encoder-d-type-shaft/
+
+
+
+18AWG Single Core Teflon Wire Red High Temperature Insulated Cable Conductor Type: Stranded  (19/0.24TS) - 48/-
+
+https://robu.in/product/18awg-single-core-teflon-wire-red-high-temperature/ 
+
+
+
+UL1007 22AWG PVC Electronic Wire -Green - 10/-
+
+https://robu.in/product/ul1007-22awg-pvc-electronic-wire-green/
+
+
+
+Aluminum Heatsink Kit for Raspberry Pi - 18/-
+
+https://www.flyrobo.in/aluminum-heatsink-kit-for-raspberry-pi?search=Aluminum%20Heatsink%20Kit%20for%20Raspberry%20Pi\&description=true
+
+
+
+2S 7.4V 8.4V 20A 18650 Lithium Battery Protection Board with Balanced Version - 70/-
+
+https://www.flyrobo.in/2s-7.4v-8.4v-20a-18650-lithium-battery-protection-board-with-balanced-version
+
+
+
+PBS-110 Push Button Switch Press Through - Green - 16/-
+
+https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green?search=PBS-110%20Push%20Button%20Switch%20Press%20Through%20-%20Green\&description=true
+
+
+
+Silicone Gasket with High Thermal Conductivity - 100x22x1mm - 68/-
+
+https://www.flyrobo.in/silicone-gasket-with-high-thermal-conductivity?search=Silicone%20Gasket%20with%20High%20Thermal%20Conductivity%20-%20100x22x1mm\&description=true
+
+
+
+2 String Buck-boost Fast Charging Module - 160/-
+
+https://www.flyrobo.in/2string-buck-boost-fast-charging-module?search=2%20String%20Buck-boost%20Fast%20Charging%20Module\&description=true
+
+
+
+2S 18650 Lithium Battery Capacity Display Module - 127/-
+
+https://www.flyrobo.in/2s-18650-lithium-battery-capacity-display-module?search=2S%2018650%20Lithium%20Battery%20Capacity%20Display%20Module\&description=true
 
 
 \### Build Instructions
