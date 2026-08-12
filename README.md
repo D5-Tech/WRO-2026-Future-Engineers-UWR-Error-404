@@ -1,7 +1,5 @@
 
 
-
-
 \# UWR Error 404 - WRO 2026 Future Engineers
 
 
@@ -226,7 +224,7 @@ We have designed this project so that any student or judge can replicate our wor
 
 \* Connect the Teensy 4.1 via USB. Open the Arduino IDE, compile the low-level motor controller C++ code, and upload it.
 
-\* Boot the Raspberry Pi 5 from the USB 3.0 drive. Run the Python setup scripts in the `SRC/pi\_vision/` folder to install OpenCV and serial dependencies. Execute the main Python vision script to begin autonomous track operation.
+\* Boot the Raspberry Pi 5 from the USB 3.0 drive. Run the Python setup scripts in the `SRC/pi\\\_vision/` folder to install OpenCV and serial dependencies. Execute the main Python vision script to begin autonomous track operation.
 
 
 
@@ -255,4 +253,6 @@ We are \*\*UWR Error 404\*\*, a passionate three-person robotics team from KMEA 
 
 
 Together, we leverage our past experience as SAUVC finalists—representing India in international underwater robotics—to engineer highly robust, competition-ready terrestrial systems.
+
+
 
