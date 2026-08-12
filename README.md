@@ -287,7 +287,7 @@ We are \*\*UWR Error 404\*\*, a passionate three-person robotics team from KMEA 
 
 
 
-\* \*\*Devanarayanan A (D 5 Tech):\*\* Brings extensive hardware prototyping experience, NASA Space Apps recognition, and manages a tech education community of over 100K subscribers on YouTube (\[https://www.youtube.com/@D5Tech](https://www.youtube.com/@D5Tech)).
+\* \*\*Devanarayanan A (D 5 Tech):\*\* Brings extensive hardware prototyping experience, NASA Space Apps recognition, and manages a tech education community of over 100K subscribers on YouTube https://www.youtube.com/@D5Tech.
 
 \* \*\*Arjun Binoj:\*\* Lead Mechanical Engineer, responsible for chassis development, Ackermann steering geometry, drivetrain optimization, and overall vehicle stability.
 
