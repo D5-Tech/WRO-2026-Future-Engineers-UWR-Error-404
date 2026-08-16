@@ -17,7 +17,6 @@
   <img src="https://img.shields.io/badge/OpenCV-4.x-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/>
   <img src="https://img.shields.io/badge/Raspberry_Pi_5-A22846?style=flat-square&logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5"/>
   <img src="https://img.shields.io/badge/Teensy_4.1-000000?style=flat-square&logo=arduino&logoColor=white" alt="Teensy 4.1"/>
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License"/>
 </p>
 
 ---
@@ -429,7 +428,6 @@ Together, we leverage our past experience as **SAUVC finalists** — representin
 WRO-2026-Future-Engineers-UWR-Error-404/
 │
 ├── 📄 README.md              ← You are here
-├── 📄 LICENSE                 ← MIT License
 ├── 📄 .gitignore              ← Git ignore rules
 │
 ├── 📁 src/                    ← Source code
