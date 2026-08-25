@@ -86,3 +86,9 @@ python3 src/RaspberryPi/stream_server.py
 ```
 
 **UART settings:** 115200 baud, 8N1, no hardware flow control.
+
+---
+
+## mobile_app/ — Companion Android Utility
+
+`led swtch.apk` is a small companion Android app used to check the battery/LED status utility built alongside the main firmware. It is a standalone convenience tool and is not part of the vehicle's autonomous control path.

@@ -413,6 +413,15 @@ red_mask = red_mask1 | red_mask2
 - `fy = 646.00 px`
 - Real pillar width: 50 mm, height: 100 mm
 
+**Live debug output** (Flask stream server, `rpi5.local:5000`) — used during development to tune HSV thresholds and validate detection zones in real time:
+
+<p align="center">
+  <img src="v-photos/cv_color_segmentation.jpeg" alt="Live color + obstacle detection debug view" width="48%"/>
+  &nbsp;
+  <img src="v-photos/cv_surface_geometry.jpeg" alt="Surface geometry / horizon detection debug view" width="48%"/>
+</p>
+<p align="center"><em>Left: green/red pillar segmentation with distance-zone overlay (10–100 cm). Right: surface/horizon line detection used during the camera-depth experiments described in Section 7.</em></p>
+
 ---
 
 ## 5. Open Challenge Strategy
@@ -634,36 +643,46 @@ WRO-2026-Future-Engineers-UWR-Error-404/
 │   ├── team.jpg                        ← Official team photo
 │   └── working.jpg                     ← Team working photo
 │
-├── v-photos/                           ← Vehicle photographs (6 standard views)
-│   ├── front.jpg
-│   ├── back.jpg
-│   ├── left.jpg
-│   ├── right.jpg
-│   ├── top.jpg
-│   ├── bottom.jpg
-│   └── perspective.jpg
+├── v-photos/                           ← Vehicle photographs (6 standard views + CV evidence)
+│   ├── front.jpg / back.jpg / left.jpg / right.jpg / top.jpg / bottom.jpg / perspective.jpg
+│   ├── cv_color_segmentation.jpeg      ← Live pillar detection debug view
+│   ├── cv_obstacle_detection.jpeg      ← Live obstacle-zone debug view
+│   ├── cv_obstacle_avoidance.jpeg      ← Live obstacle-zone debug view
+│   └── cv_surface_geometry.jpeg        ← Surface/horizon detection debug view
 │
 ├── video/
-│   └── video.md                        ← Link to driving demonstration video
+│   └── video.md                        ← Links to driving demonstration videos
 │
 ├── src/
+│   ├── README.md                       ← Code structure, dependencies, UART protocol
 │   ├── Teensy/
-│   │   ├── wro2026_open_challenge.ino  ← Open Challenge firmware (C++)
-│   │   └── wro2026_obstacle_challenge.ino ← Obstacle Challenge firmware (C++)
-│   └── RaspberryPi/
-│       ├── wro2026_obstacle_pi.py      ← Main obstacle vision script (Python)
-│       ├── colour_detection.py         ← Color detection module
-│       ├── stream_server.py            ← Flask debug stream server
-│       ├── open_challenge_pi_v1.py     ← Open challenge Pi script v1
-│       └── open_challenge_pi_v2.py     ← Open challenge Pi script v2
+│   │   ├── wro2026_open_challenge.ino      ← Open Challenge firmware (C++)
+│   │   └── wro2026_obstacle_challenge.ino  ← Obstacle Challenge firmware (C++)
+│   ├── RaspberryPi/
+│   │   ├── wro2026_obstacle_pi.py      ← Main obstacle vision script (Python)
+│   │   ├── colour_detection.py         ← Color detection module
+│   │   ├── stream_server.py            ← Flask debug stream server
+│   │   ├── open_challenge_pi_v1.py     ← Open challenge Pi script v1
+│   │   └── open_challenge_pi_v2.py     ← Open challenge Pi script v2
+│   └── mobile_app/
+│       └── led swtch.apk               ← Companion Android utility (battery/LED status)
 │
 ├── schemes/
+│   ├── 1.jpeg – 4.jpeg                 ← Hand-drawn pin mapping & system schematics
+│   ├── WRO_2026_Car.pdf                ← Assembly reference document
 │   └── wiring_diagram.md               ← Complete electrical schematic description
 │
 ├── models/
-│   └── README.md                       ← 3D model descriptions (chassis, wheels, mounts)
+│   ├── README.md                       ← 3D model descriptions (chassis, wheels, mounts)
+│   ├── 3D_Prints/
+│   │   └── new chasis complete (Assembly).stl  ← Full printable chassis assembly
+│   └── CNC_Files/
+│       ├── new chasis555.dxf           ← Main chassis plate (laser-cut)
+│       ├── STEER TOP new 555.dxf       ← Steering deck plate (laser-cut)
+│       └── otor mount 555.dxf          ← Motor mount bracket (laser-cut)
 │
 └── other/
+    ├── README.md
     ├── engineering_journal.md          ← Full engineering journey narrative
     └── calibration_data.md             ← All sensor & motor calibration values
 ```

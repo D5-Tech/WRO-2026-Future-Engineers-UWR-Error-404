@@ -37,3 +37,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Local reference/staging dump — raw source material used to build this repo's
+# documentation. Kept locally only; never published to GitHub.
+/my robot/

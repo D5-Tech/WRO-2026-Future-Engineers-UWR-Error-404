@@ -1,17 +1,14 @@
 # 📂 Other — Supplementary Documentation
 
-This folder contains additional resources, references, and supporting materials that don't fit into the primary project categories.
+This folder contains supporting engineering documentation that backs up the claims made in the main [README.md](../README.md).
 
 ## Contents
 
 | File | Description |
 |------|-------------|
-| — | *Additional resources will be added as the project evolves.* |
+| `engineering_journal.md` | Full engineering journey — every major iteration, abandoned approach, and "why we chose X instead of Y" decision, phase by phase, with a build timeline |
+| `calibration_data.md` | Every measured calibration value used by the firmware: encoder CPR, steering limits, motor PWM→speed table, loaded braking distances, camera focal length, HSV thresholds, control-loop timing |
 
-## Possible Additions
+Together these two documents provide the raw evidence — measured data and decision history — for the reasoning summarized in the main README's *Systems Thinking & Engineering Journey* and *Power & Sensor Architecture* sections.
 
-- Engineering journal / development log
-- Competition rules reference
-- Research papers or datasheets consulted
-- Test results and performance data
-- Presentation slides
+*Team UWR Error 404 — WRO 2026 Future Engineers*

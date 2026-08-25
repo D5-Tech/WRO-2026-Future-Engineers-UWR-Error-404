@@ -6,6 +6,19 @@ All structural and mechanical components of the UWR Error 404 autonomous vehicle
 
 ---
 
+## Files in This Folder
+
+| File | Type | Description |
+|------|------|-------------|
+| `3D_Prints/new chasis complete (Assembly).stl` | STL (3D print / assembly) | Full assembly model of the chassis and printed components — open in any slicer (Cura, PrusaSlicer) or CAD viewer |
+| `CNC_Files/new chasis555.dxf` | DXF (laser-cut) | Main 1.5 mm aluminium chassis plate cut file |
+| `CNC_Files/STEER TOP new 555.dxf` | DXF (laser-cut) | Upper steering deck plate cut file |
+| `CNC_Files/otor mount 555.dxf` | DXF (laser-cut) | Motor mount bracket cut file |
+
+> DXF files are ready to send directly to a laser-cutting service at 1.5 mm aluminium sheet thickness. The STL is the full 3D-printable assembly reference; individual printed parts (wheels, knuckles, brackets — described below) were sliced from this assembly.
+
+---
+
 ## Custom Designed Components
 
 ### 1. Main Chassis (Lower Plate)
