@@ -1,40 +1,37 @@
 # 🎬 Driving Demonstration Videos
 
-## Open Challenge — 3 Laps Demonstration
+## Open Challenge — Driving Demonstration
 
-> **Video showing the robot completing 3 laps of the WRO track autonomously.**
+Compiled footage of the robot completing autonomous laps of the WRO track.
 
-📹 **[Watch Open Challenge Demo on YouTube](https://youtube.com/)**  
-*(Video will be linked here after upload)*
+<video src="open_challenge_demo.mp4" controls width="100%"></video>
+
+📹 [`open_challenge_demo.mp4`](open_challenge_demo.mp4) — if the player above doesn't render on your device, open the file directly.
+
+---
+
+## Development Testing Session
+
+A raw testing session from the development rooftop track, used for tuning wall-centering and corner detection before the run above was recorded.
+
+<video src="testing_session.mp4" controls width="100%"></video>
+
+📹 [`testing_session.mp4`](testing_session.mp4)
 
 ---
 
 ## Obstacle Challenge — Pillar Avoidance Demonstration
 
-> **Video showing the robot detecting and correctly passing green and red pillars.**
+> Video showing the robot detecting and correctly passing green and red pillars.
 
-📹 **[Watch Obstacle Challenge Demo on YouTube](https://youtube.com/)**  
-*(Video will be linked here after upload)*
-
----
-
-## Build Process Timelapse
-
-> **Timelapse showing the full build process of the robot from chassis to completion.**
-
-📹 **Build process videos are available in the `Images_and_videos/` folder:**
-- `carBuld.mp4` — Main build video
-- `carBuld2.mp4` — Electronics integration
-- `workvdo1.mp4` — Testing session 1
-- `workvdo2.mp4` — Testing session 2
+📹 **[Watch Obstacle Challenge Demo on YouTube](https://youtube.com/)**
+*(To be linked here once the obstacle-challenge run is uploaded.)*
 
 ---
 
-## Local Video Files
+## Additional Build & Testing Footage
 
-The `Images_and_videos/` directory also contains:
-- `openLoopChallenge/openChallenceComplication_Vdio.mp4` — Open loop challenge compilation video
-- `Images_and_videos/VID_20260807_195553.mp4` — Hardware testing footage
+More build-process and bench-testing videos (not committed to this repository to keep clone size reasonable) are catalogued in the engineering journal — see [`other/engineering_journal.md`](../other/engineering_journal.md) for the full build timeline and phase-by-phase photos.
 
 ---
 

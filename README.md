@@ -21,6 +21,10 @@
   <img src="https://img.shields.io/badge/Teensy_4.1_(600MHz)-000000?style=flat-square&logo=arduino&logoColor=white"/>
 </p>
 
+<p align="center">
+  <a href="video/video.md"><strong>▶ Watch the driving demonstration videos</strong></a>
+</p>
+
 ---
 
 ## 📑 Table of Contents
@@ -653,7 +657,9 @@ WRO-2026-Future-Engineers-UWR-Error-404/
 │   └── cv_surface_geometry.jpeg        ← Surface/horizon detection debug view
 │
 ├── video/
-│   └── video.md                        ← Links to driving demonstration videos
+│   ├── video.md                        ← Driving demonstration videos, embedded
+│   ├── open_challenge_demo.mp4         ← Open Challenge run compilation
+│   └── testing_session.mp4             ← Development testing session
 │
 ├── src/
 │   ├── README.md                       ← Code structure, dependencies, UART protocol
