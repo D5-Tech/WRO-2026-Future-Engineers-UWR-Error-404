@@ -1,457 +1,676 @@
 <p align="center">
-  <img src="v-photos/perspective.jpeg" alt="UWR Error 404 — Autonomous Vehicle" width="700"/>
+  <img src="v-photos/perspective.jpg" alt="UWR Error 404 — Autonomous Vehicle" width="720"/>
 </p>
 
 <h1 align="center">🏎️ UWR Error 404</h1>
-<h3 align="center">WRO 2026 · Future Engineers · India 🇮🇳</h3>
-<p align="center"><em>Autonomous vehicle engineered for the World Robot Olympiad 2026 Future Engineers category</em></p>
+<h3 align="center">WRO 2026 · Future Engineers · Team #1021 · India 🇮🇳</h3>
+<p align="center"><em>A fully autonomous self-driving robot engineered from scratch by three BTech Robotics & Automation students from Kerala, India.</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Competition-WRO_2026-FF6B00?style=for-the-badge&logo=probot&logoColor=white" alt="WRO 2026"/>
-  <img src="https://img.shields.io/badge/Category-Future_Engineers-0078D7?style=for-the-badge" alt="Future Engineers"/>
-  <img src="https://img.shields.io/badge/Country-India_🇮🇳-138808?style=for-the-badge" alt="India"/>
+  <img src="https://img.shields.io/badge/Competition-WRO_2026-FF6B00?style=for-the-badge&logo=probot&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Category-Future_Engineers-0078D7?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Country-India_🇮🇳-138808?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Team-UWR_Error_404-8B0000?style=for-the-badge"/>
 </p>
+
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/C++-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++"/>
-  <img src="https://img.shields.io/badge/OpenCV-4.x-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/>
-  <img src="https://img.shields.io/badge/Raspberry_Pi_5-A22846?style=flat-square&logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5"/>
-  <img src="https://img.shields.io/badge/Teensy_4.1-000000?style=flat-square&logo=arduino&logoColor=white" alt="Teensy 4.1"/>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/C++-Arduino-00599C?style=flat-square&logo=cplusplus&logoColor=white"/>
+  <img src="https://img.shields.io/badge/OpenCV-4.x-5C3EE8?style=flat-square&logo=opencv&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Raspberry_Pi_5_(8GB)-A22846?style=flat-square&logo=raspberrypi&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Teensy_4.1_(600MHz)-000000?style=flat-square&logo=arduino&logoColor=white"/>
 </p>
 
 ---
 
 ## 📑 Table of Contents
 
-- [1. Project Overview & Architecture](#1--project-overview--architecture)
-- [2. Mobility & Mechanical Design](#2--mobility--mechanical-design)
-- [3. Power & Sensor Architecture](#3--power--sensor-architecture)
-- [4. Software Architecture](#4--software-architecture)
-- [5. Open Challenge Strategy](#5--open-challenge-strategy)
-- [6. Obstacle Challenge Strategy](#6--obstacle-challenge-strategy)
-- [7. Systems Thinking & Engineering Journey](#7--systems-thinking--engineering-journey)
-- [8. Reproducibility — How to Build](#8--reproducibility--how-to-build)
-- [9. About the Team](#9--about-the-team)
-- [10. Repository Structure](#10--repository-structure)
+1. [Project Overview & Dual-Brain Architecture](#1-project-overview--dual-brain-architecture)
+2. [Mobility & Mechanical Design](#2-mobility--mechanical-design)
+3. [Power & Sensor Architecture](#3-power--sensor-architecture)
+4. [Software Architecture](#4-software-architecture)
+5. [Open Challenge Strategy](#5-open-challenge-strategy)
+6. [Obstacle Challenge Strategy](#6-obstacle-challenge-strategy)
+7. [Systems Thinking & Engineering Journey](#7-systems-thinking--engineering-journey)
+8. [Reproducibility — How to Build & Run](#8-reproducibility--how-to-build--run)
+9. [About the Team](#9-about-the-team)
+10. [Repository Structure](#10-repository-structure)
 
 ---
 
-## 1. 🧠 Project Overview & Architecture
+## 1. Project Overview & Dual-Brain Architecture
 
-Welcome to the official repository for **UWR Error 404's** autonomous vehicle, engineered specifically for the **WRO 2026 Future Engineers** competition. Our robot represents a balanced fusion of advanced computer vision, robust electromechanical design, and ultra-low latency hardware processing.
+**UWR Error 404** is a fully autonomous self-driving vehicle built for the **WRO 2026 Future Engineers** competition. The robot is engineered around a strict **dual-brain architecture** — separating visual intelligence (high-level) from real-time hardware control (low-level) for maximum reliability and response speed.
 
-### Dual-Brain Architecture
-
-At the core of our system is a **dual-brain architecture** — a strict separation of concerns between visual intelligence and physical execution:
-
-| Brain | Hardware | Language | Role |
-|-------|----------|----------|------|
-| **🧠 High-Level** | Raspberry Pi 5 (8GB) | Python 3 | OpenCV vision processing, color segmentation, trajectory planning, serial command dispatch |
-| **⚡ Low-Level** | Teensy 4.1 | C++ | PID motor control, IMU heading correction, encoder tracking, servo steering, hardware interrupts |
-
-The **Raspberry Pi 5** acts as the decision-making brain — running a dedicated Linux environment, it processes USB camera frames through OpenCV to perform color segmentation and environmental logic. The **Teensy 4.1** serves as the instant-action brain — directly interfacing with TT motor encoders, the BNO085 9-axis IMU, and the MG90 steering servo. It translates the Pi's high-level trajectory commands into precise, closed-loop electromechanical movements.
-
-> **Why the separation?** Heavy computer vision algorithms on the Pi must never interrupt the microsecond-critical timing required for the Teensy's PID loops and safety stops. This architecture guarantees real-time responsiveness.
+### System Architecture
 
 ```
-┌──────────────────┐         USB Serial          ┌──────────────────┐
-│   Raspberry Pi 5 │ ──── 500K baud + CRC ─────► │   Teensy 4.1     │
-│   (Vision Brain) │ ◄── Status / Feedback ────── │   (Action Brain) │
-│                  │                              │                  │
-│  • USB Camera    │                              │  • Motor + Encoder│
-│  • OpenCV        │                              │  • BNO085 IMU    │
-│  • Flask Debug   │                              │  • MG90 Servo    │
-│  • Trajectory AI │                              │  • Ultrasonic ×2 │
-└──────────────────┘                              └──────────────────┘
+┌─────────────────────────────────┐         UART @ 115200 baud        ┌─────────────────────────────────┐
+│        Raspberry Pi 5 (8GB)     │ ───────────────────────────────►  │           Teensy 4.1             │
+│         [ VISION BRAIN ]        │ ◄───── Status / Telemetry ──────  │         [ ACTION BRAIN ]         │
+│                                 │                                   │                                   │
+│  • Logitech C920 Camera         │                                   │  • N25 550RPM Encoder Motor       │
+│  • OpenCV Color Segmentation    │                                   │  • Cytron MDD3A Motor Driver      │
+│  • Green/Red Pillar Detection   │                                   │  • BNO085 9-DOF IMU (Fusion)      │
+│  • Wall & Line Detection        │                                   │  • MG90S Metal Gear Servo         │
+│  • Trajectory Decision Logic    │                                   │  • HC-SR04 Ultrasonics ×3         │
+│  • Flask Debug Stream Server    │                                   │  • TCS34725 RGB Color Sensor      │
+└─────────────────────────────────┘                                   └─────────────────────────────────┘
+                 ▲                                                                    ▲
+                 │                                                                    │
+         USB 3.0 Storage                                                     Voltage Divider
+        (SanDisk — Boot OS)                                            (5V→3.3V for HC-SR04 ECHO)
 ```
+
+| Brain | Hardware | Language | Responsibility |
+|-------|----------|----------|----------------|
+| **High-Level** | Raspberry Pi 5 (8 GB) | Python 3 + OpenCV | Camera processing, color detection, pillar tracking, serial command dispatch |
+| **Low-Level** | Teensy 4.1 (NXP i.MX RT1062, 600 MHz) | C++ / Arduino | PID motor control, IMU heading, encoder odometry, servo steering, ultrasonic safety |
+
+> **Why this separation?** Computer vision algorithms on the Pi can take 20–100 ms per frame. The Teensy's PID loop runs at **200 Hz (every 5 ms)**. If both ran on the same processor, a slow vision frame would freeze the steering controller — a safety failure. The separation guarantees that the Pi's processing time never affects low-level hardware timing.
 
 ---
 
-## 2. 🔧 Mobility & Mechanical Design
+## 2. Mobility & Mechanical Design
 
-Our chassis was engineered through **multiple iterative design cycles** to achieve maximum rigidity and a compact footprint while keeping the total vehicle mass well below the 1.5 kg competition limit.
+### 2.1 Chassis
 
-> **Final vehicle weight: 700–800g** — allowing for rapid acceleration and minimal inertial drift.
+The chassis was engineered through multiple iterative design cycles:
 
-<p align="center">
-  <img src="v-photos/left.jpeg" alt="Side view — battery and switch panel" width="45%"/>
-  &nbsp;&nbsp;
-  <img src="v-photos/right.jpeg" alt="Side view — ultrasonic sensor and steering" width="45%"/>
-</p>
+| Iteration | Approach | Issue | Resolution |
+|-----------|----------|-------|------------|
+| v1 | Fully 3D-printed | Weak thin walls, too flexible | Abandoned |
+| v2 | 1 mm aluminium laser-cut | Too thin, prone to bending | Increased thickness |
+| **v3 (Final)** | **1.5 mm aluminium laser-cut** | Balanced rigidity vs weight | **Selected** |
 
-### Chassis Construction
-
-We selected a **1.5 mm laser-cut aluminum (6061 T6) sheet** for the core chassis. This specific thickness offered a perfect structural compromise:
-
-| Thickness | Assessment |
-|-----------|------------|
-| 1.0 mm | ❌ Too thin — prone to deformation during handling |
-| **1.5 mm** | ✅ **Selected** — optimal rigidity-to-weight ratio |
-| 2.0 mm | ❌ Unnecessary dead weight |
-
-**Final chassis dimensions:**
+**Final Chassis Dimensions:**
 
 | Parameter | Value |
 |-----------|-------|
+| Length | 255 mm |
+| Width | 126 mm |
+| Height | 130 mm |
 | Wheelbase | 170 mm |
-| Track Width | 118 mm |
-| Wheelbase : Track Ratio | 1 : 1.44 |
-| Ground Clearance | 5 mm |
+| Front Track Width | 113 mm |
+| Rear Track Width | 116 mm |
+| Target Weight | 700–800 g (limit: 1500 g) |
+| Ground Clearance | ~5 mm |
 
-This ratio provides a highly maneuverable platform that remains incredibly stable during sharp cornering.
+The two-plate aluminium structure uses M3 spacers (20 mm + 6 mm) to separate the steering deck from the electronics bay, creating a rigid, impact-resistant sandwich construction.
+
+### 2.2 Drive System
 
 <p align="center">
-  <img src="v-photos/bottom.jpeg" alt="Bottom view — aluminum chassis" width="60%"/>
+  <img src="v-photos/back.jpg" alt="Rear drive system" width="48%"/>
+  &nbsp;
+  <img src="v-photos/bottom.jpg" alt="Bottom chassis" width="48%"/>
 </p>
-<p align="center"><em>Bottom view showing the laser-cut 1.5mm aluminum chassis plate</em></p>
 
-### Steering Mechanism
+| Parameter | Value |
+|-----------|-------|
+| Motor | N25 6V 550 RPM Metal Gear Motor with Quadrature Encoder |
+| Drive Type | Single-shaft rear-wheel drive (1:1 gear ratio) |
+| Drive Shaft | 4 mm stainless steel rod |
+| Encoder CPR | 465.8 counts / output revolution |
+| Distance per Count | 0.3059 mm/count |
+| Wheel Diameter | 45 mm (effective rolling: 45.36 mm) |
+| Wheel Width | 12 mm |
+| Wheel Body | PETG 3D-printed (rigid) |
+| Tyre | TPU 3D-printed (flexible, grippy) |
+| Transmission Gears | Custom PETG 3D-printed at 100% infill |
 
-The front of the vehicle utilizes a **single-servo Ackermann steering system** positioned between two aluminum plates separated by ~26mm of spacers:
+**Why this motor?** The N25 550 RPM encoder motor provides:
+- Sufficient torque to move a 1 kg+ vehicle
+- Encoder feedback for closed-loop speed and position control
+- Compact size (~25 mm body diameter)
+- D-type shaft for positive mechanical coupling
 
-- **Servo:** MG90 metal-geared servo (superior robustness vs. plastic SG90)
-- **Steering Link:** 3D-printed PETG, connecting servo to steering knuckles
-- **Ackermann Angle:** ~18° inward steering-arm angle
-- **Max Steering Angle:** 45° for tight track maneuvers
+**Motor speed mapping (unloaded):**
 
-The Ackermann geometry ensures the inner front wheel turns at a sharper angle than the outer wheel, projecting toward a common instantaneous center of rotation. This **eliminates tire scrub** and enables aggressive cornering.
+| PWM | RPM | Speed |
+|-----|-----|-------|
+| 50 | 104.5 | 0.248 m/s |
+| 70 | 154.3 | 0.366 m/s |
+| 90 | 204.6 | 0.486 m/s |
+| 110 | 255.1 | 0.606 m/s |
 
-### Drive System
+### 2.3 Steering System
+
+<p align="center">
+  <img src="v-photos/front.jpg" alt="Front Ackermann steering" width="60%"/>
+</p>
 
 | Component | Specification |
 |-----------|---------------|
-| Configuration | Single-shaft rear-wheel drive |
-| Axle | 4mm stainless-steel rod |
-| Motor | 6V TT N25 planetary gear motor with integrated encoder |
-| Speed | 550 RPM |
-| Transmission | Custom 3D-printed PETG 1:1 gear (100% infill) |
+| Actuator | MG90S Metal Gear Servo (180°) |
+| Mechanism | Ackermann 4-bar linkage |
+| Inner Wheel Angle | 30° |
+| Outer Wheel Angle | 24° |
+| Servo Center | PWM value 75 |
+| Servo Left Limit | PWM value 25 |
+| Servo Right Limit | PWM value 125 |
+| Steering Arm Inward Angle | 18° (each side) |
+| Maximum Steer Angle | ±45° |
+| Steering Free Play | ~2–3° |
 
-> We initially tested a 190 RPM motor (1.6 kg·cm torque, ~28.59s theoretical lap time) but upgraded to 550 RPM for the dynamic acceleration and braking sequences required by the WRO track's random obstacle layout.
+The Ackermann geometry ensures the inner front wheel turns through a larger angle than the outer wheel during a turn, so both wheels can roll without tyre scrub — critical for reliable line-following and corner navigation.
 
-### Wheels & Tires
+**Linkage materials:** MG90S servo horn → PETG steering link → PETG knuckles → M3 heat-set inserts → tie rod.
+
+---
+
+## 3. Power & Sensor Architecture
+
+### 3.1 Power System
+
+<p align="center">
+  <img src="v-photos/right.jpg" alt="Power and electronics side" width="60%"/>
+</p>
+
+```
+  [2× LG 18650 MJ1 3400 mAh 3.7V Li-Ion Cells]
+              ↓ (Series Connection)
+       [8.4V / ~3400 mAh / ~28.56 Wh Pack]
+              ↓
+  [2S 20A BMS — Overcharge / Overdischarge / Short-Circuit Protection]
+              ↓
+  [2-String Buck-Boost Fast Charging Board (USB-C input)]
+              ↓
+  [DPDT Power Switch + PBS-110 Push Button]
+              ↓
+        ┌─────┴──────┬────────────────┐
+        ↓            ↓                ↓
+[MINI560 5V/5A  [XL4015 5A Buck  [Direct to MDD3A
+ Buck Converter  Converter — 5V   Motor Driver
+ (Raspberry Pi)] (Servo + Logic)] (Motor Power ~8V)]
+```
+
+| Component | Specification | Purpose |
+|-----------|---------------|---------|
+| Battery Cells | LG 18650 MJ1, 3400 mAh, 3.7V, 3C | Main energy storage |
+| Configuration | 2S Series | 8.4V full / 7.4V nominal |
+| BMS | 2S 7.4V/8.4V 20A with Balance | Protection + balanced charging |
+| Fast Charger | 2-String Buck-Boost, USB-C | Quick recharge between runs |
+| Battery Indicator | 2S 18650 Capacity Display Module | Visual SoC feedback |
+| Pi Buck Converter | MINI560 5V 5A | Low-noise supply for Raspberry Pi 5 |
+| Logic Buck Converter | XL4015 5A Step-Down | Servo and logic rail (5V) |
+| Capacitors | 2200 µF 75V electrolytic + ceramic | Motor driver noise decoupling |
+
+**Why LG MJ1 cells?** High energy density (~3400 mAh), rated 3C continuous discharge (~10A), and approximately 100g per cell. Both cells together are ~200g — a critical mass savings.
+
+**Why MINI560 for the Pi?** The standard MINI560 uses advanced filtering to minimise switching noise. The Raspberry Pi 5 is sensitive to power rail noise; a low-quality buck converter causes brown-outs under camera/CV load.
+
+### 3.2 Sensor Architecture
+
+<p align="center">
+  <img src="v-photos/left.jpg" alt="Left sensor array" width="48%"/>
+  &nbsp;
+  <img src="v-photos/top.jpg" alt="Top view — sensor positions" width="48%"/>
+</p>
+
+#### HC-SR04 Ultrasonic Array (×3)
+
+| Sensor | Position | Teensy Trigger Pin | Teensy Echo Pin | Echo Protection |
+|--------|----------|--------------------|-----------------|-----------------|
+| US-1 | Left Side | Pin 4 | Pin 5 | Voltage divider (5V→3.3V) |
+| US-2 | Right Side | Pin 16 | Pin 17 | Voltage divider (5V→3.3V) |
+| US-3 | Front | Pin 20 | Pin 21 | Voltage divider (5V→3.3V) |
+
+**Firing sequence (non-interfering):**
+
+```
+t = 0 ms   → Trigger LEFT
+t = 15 ms  → Trigger RIGHT
+t = 30 ms  → Trigger FRONT
+t = 45 ms  → Cycle repeats (22 Hz effective refresh per sensor)
+```
+
+Sequential firing prevents ultrasonic crosstalk. Each sensor fires 15 ms apart, which is well beyond the maximum echo return time for any valid distance (max 4 m → 23 ms round-trip).
+
+**Echo signal protection:** HC-SR04 outputs 5V ECHO. Teensy 4.1 is a **3.3V logic device** — directly connecting the 5V echo would damage the GPIO. A resistor voltage divider (1kΩ + 2kΩ) reduces 5V → 3.3V.
+
+**Signal processing pipeline:**
+
+```
+Raw ultrasonic reading
+        ↓
+Range Validator  (reject <2 cm or >400 cm as invalid)
+        ↓
+Median-of-3 Filter  (reject single erroneous spikes)
+        ↓
+Exponential Moving Average (EMA)  (smooth noisy readings)
+        ↓
+Clean distance value → Control System
+```
+
+#### BNO085 IMU (9-DOF Sensor Fusion)
 
 | Parameter | Value |
 |-----------|-------|
-| Diameter | 45 mm (downsized from 60 mm) |
-| Width | 12 mm |
-| Inner Core | Rigid 3D-printed PETG |
-| Outer Tire | Flexible, high-traction TPU |
+| Interface | I2C at address 0x4A |
+| Teensy Pins | SDA → Pin 18, SCL → Pin 19 |
+| Mode | ARVR Stabilised Game Rotation Vector |
+| Update Rate | 200 Hz (matched to control loop) |
+| Axes | +X = Forward, +Y = Left, −Y = Right, +Z = Up |
 
-Downsizing the wheels reduced rotational inertia and improved precision encoder tracking. The low 5mm ground clearance centralizes the mass within the support polygon for enhanced stability.
+The BNO085 uses an **internal sensor fusion algorithm** combining a 3-axis accelerometer, 3-axis gyroscope, and 3-axis magnetometer with a dedicated SHTP (Sensor Hub Transport Protocol) processor. This provides stable, drift-compensated heading without requiring the Teensy to implement Kalman filtering — offloading the DSP work to the IMU itself.
+
+#### TCS34725 RGB Colour Sensor
+
+| Parameter | Value |
+|-----------|-------|
+| Interface | I2C (shared bus with BNO085) |
+| I2C Address | 0x29 |
+| Teensy Pins | SDA → Pin 18, SCL → Pin 19, INT → Pin 7, LED → Pin 6 |
+| Purpose | Ground-level orange/blue line detection for direction |
+
+#### Logitech C920 USB Camera
+
+| Parameter | Value |
+|-----------|-------|
+| Connection | USB 2.0 to Raspberry Pi 5 |
+| Resolution | 640×480 (processing resolution) |
+| Focal Length fx | 692.00 px |
+| Focal Length fy | 646.00 px |
+| Primary use | Obstacle pillar color detection |
+
+#### Complete Teensy 4.1 Pin Map
+
+```
+Pin 0   → RX1       (UART from Raspberry Pi GPIO 14)
+Pin 1   → TX1       (UART to Raspberry Pi GPIO 15)
+Pin 4   → TRIG LEFT  HC-SR04
+Pin 5   → ECHO LEFT  HC-SR04  [via voltage divider]
+Pin 6   → LED Control TCS34725
+Pin 7   → INT        TCS34725
+Pin 8   → PWM1A      Cytron MDD3A  [Motor forward/brake]
+Pin 9   → PWM1B      Cytron MDD3A  [Motor backward/brake]
+Pin 10  → Encoder Channel A  (Blue wire, N25 motor)
+Pin 11  → Encoder Channel B  (Purple wire, N25 motor)
+Pin 16  → TRIG RIGHT HC-SR04
+Pin 17  → ECHO RIGHT HC-SR04  [via voltage divider]
+Pin 18  → I2C SDA    (BNO085 + TCS34725 shared bus)
+Pin 19  → I2C SCL    (BNO085 + TCS34725 shared bus)
+Pin 20  → TRIG FRONT HC-SR04
+Pin 21  → ECHO FRONT HC-SR04  [via voltage divider]
+Pin 22  → Signal     MG90S Servo
+```
 
 ---
 
-## 3. ⚡ Power & Sensor Architecture
+## 4. Software Architecture
 
-<p align="center">
-  <img src="v-photos/top.jpeg" alt="Top view — internal wiring and electronics" width="60%"/>
-</p>
-<p align="center"><em>Top-down view showing internal electronics layout and wiring</em></p>
+### 4.1 Teensy Firmware (C++ / Arduino)
 
-### Power Distribution
-
-The vehicle is powered by a **2S configuration of LG INR18650MJ1 3400mAh lithium-ion batteries**, chosen for their lightweight profile (under 100g) and high discharge capacity.
+The Teensy firmware implements a **real-time state machine** with three scheduling tiers:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│           2S LiPo Battery Pack (7.4V ~ 8.4V)           │
-│              LG INR18650MJ1 × 2 Cells                  │
-│              Protected by Balanced BMS                  │
-└──────┬────────────────┬────────────────┬────────────────┘
-       │                │                │
-  ┌────▼─────┐    ┌────▼─────┐    ┌────▼─────┐
-  │ MINI560  │    │ XL4015   │    │ XL4015   │
-  │ 5V / 5A  │    │ 5V / 5A  │    │ 6V / 5A  │
-  │(Zero     │    │          │    │          │
-  │ Noise)   │    │          │    │          │
-  └────┬─────┘    └────┬─────┘    └────┬─────┘
-       │                │                │
-  ┌────▼─────┐    ┌────▼─────┐    ┌────▼─────┐
-  │ Pi 5     │    │Teensy 4.1│    │MG90 Servo│
-  │ (8GB)    │    │          │    │+ Motor   │
-  │          │    │          │    │ Driver   │
-  └──────────┘    └──────────┘    └──────────┘
+│  FAST CONTROL LOOP  — 200 Hz (every 5 ms)               │
+│  • Read BNO085 yaw heading                               │
+│  • Read encoder ticks → update odometry + velocity       │
+│  • Execute steering PID                                  │
+│  • Execute motor speed PI                                │
+└───────────────────────────┬─────────────────────────────┘
+                             │
+┌───────────────────────────▼─────────────────────────────┐
+│  MEDIUM SENSOR LOOP  — ~22 Hz (15 ms spacing)           │
+│  • Fire HC-SR04 sensors sequentially (15 ms apart)      │
+│  • Apply range validation → median-of-3 → EMA           │
+└───────────────────────────┬─────────────────────────────┘
+                             │
+┌───────────────────────────▼─────────────────────────────┐
+│  SLOW TELEMETRY LOOP  — 20 Hz (every 50 ms)             │
+│  • Send telemetry to Serial Monitor (debug/tuning)       │
+│  • Forward summary to Raspberry Pi via UART              │
+└─────────────────────────────────────────────────────────┘
 ```
 
-**Key design decisions:**
-- **Dedicated MINI560** for the Pi 5 — provides a clean, zero-noise 5V line exclusively for the computing brain
-- **Separate XL4015 converters** for motor/servo — isolates noisy motor spikes from sensitive logic
-- **2200µF 75V electrolytic capacitor + ceramic caps** on motor driver lines — aggressively filters voltage spikes
-- **Three buck converters arranged vertically** via mechanical spacers — compact, space-efficient layout
-
-### Sensor Architecture
-
-Sensor placement is carefully centralized to optimize the vehicle's center of gravity:
-
-| Sensor | Model | Mounting | Connection | Purpose |
-|--------|-------|----------|------------|---------|
-| **IMU** | BNO085 9-axis | Central, 6mm spacers (vibration isolated) | I2C → Teensy 4.1 | Ultra-stable heading reference |
-| **Camera** | USB Webcam | Adjustable 3D-printed top bracket | USB → Pi 5 | Track boundaries & color zone detection |
-| **Distance (×2)** | HC-SR04 Ultrasonic | Side-mounted, adjustable PETG + aluminum brackets | GPIO (Interrupt) → Teensy 4.1 | Obstacle proximity, emergency stopping |
-
----
-
-## 4. 💻 Software Architecture
-
-Our software architecture is built around **asynchronous serial processing**, ensuring visual analysis never blocks physical electromechanical movement.
-
-### High-Level Logic — Raspberry Pi 5
-
-The Pi acts as the main computational brain, running a Python environment with OpenCV:
-
-- Captures frames from the USB camera
-- Performs **HSV color segmentation** (identifying red and green pillars)
-- Runs **contour detection** and draws bounding boxes
-- Estimates obstacle distance using **perspective geometry** and zone mapping
-- Detects **track surface boundaries** using Hough line transforms
-- Computes steering trajectory and transmits commands to Teensy via serial
-
-<p align="center">
-  <img src="v-photos/cv_obstacle_detection.jpeg" alt="OpenCV obstacle detection — live view" width="45%"/>
-  &nbsp;&nbsp;
-  <img src="v-photos/cv_surface_geometry.jpeg" alt="Surface geometry detection" width="45%"/>
-</p>
-<p align="center"><em>Left: Live obstacle detection with distance zones · Right: Surface geometry detection with horizon estimation</em></p>
-
-### Low-Level Logic — Teensy 4.1
-
-The Pi communicates trajectory vectors — steering angles, forward/backward states, speed parameters — directly to the Teensy 4.1 via **USB Serial at 500,000 baud** with CRC validation:
-
-- Runs a **strict state machine** with hardware-timed PID loops
-- Constantly reads motor encoders and BNO085 IMU data
-- Maintains perfectly straight lines or executes calculated turns
-- Responds to commands with sub-millisecond latency
-
-### Hardware Interrupt Safety
-
-The ultrasonic sensors feed **directly into the Teensy**. If an obstacle is detected within the critical **10 cm zone**, the Teensy logic **overrides** the Pi's serial commands and executes an **emergency stop** — completely bypassing the slower Python pipeline to ensure instantaneous safety.
+### 4.2 State Machine (Open Challenge)
 
 ```
-Obstacle < 10cm  →  Ultrasonic Interrupt  →  EMERGENCY STOP
-                         (Teensy)              (Bypasses Pi)
+                         [BOOT_WAIT]
+                              │ Serial '1' received
+                              ▼
+                    [NORMAL_STRAIGHT]  ◄─────────────────────┐
+                              │                              │
+               Front dist drop + wall open detected          │
+                              ▼                              │
+                   [APPROACH_CORNER]                         │
+                              │                              │
+                              ▼                              │
+                   [TURN_EXECUTION]                          │
+                    (Ackermann heading                        │
+                     target ± 90°)                           │
+                              │                              │
+                  BNO085 heading near target                  │
+                              ▼                              │
+                   [EXIT_COOLDOWN]  ─── section_index++ ─────┘
+                              │
+                 lap_count == 3 AND section_index == 0
+                              ▼
+                   [FINAL_APPROACH]
+                     (footprint stopping)
+                              │
+                              ▼
+                       [FINISHED]
 ```
 
----
+### 4.3 Control Mathematics
 
-## 5. 🟢 Open Challenge Strategy
+**Wall-Centering (Straights only):**
+```
+Corrected_L = L_dist × cos(drift_angle)
+Corrected_R = R_dist × cos(drift_angle)
+Center_Error = Corrected_L − Corrected_R
+Target_Heading = Section_Base_Heading + (Kp_center × Center_Error)
+```
 
-In the **Open Challenge**, the vehicle must autonomously complete **3 laps** around the WRO track without any obstacles.
+**Motor PI Controller:**
+```
+Speed_Error = Target_Velocity − Encoder_Velocity
+PWM = (Kp_speed × Speed_Error) + (Ki_speed × Integral_Error)
+```
 
-**Our Approach:**
+**Predictive Corner Braking:**
+```
+a_decel = interpolate(Current_Velocity, [measured deceleration table])
+a_safe  = a_decel × 0.85   (conservative 15% safety margin)
+Brake_Distance = Current_Velocity² / (2 × a_safe)
+```
 
-1. **IMU-Guided Heading** — The BNO085 IMU provides a stable heading reference. The Teensy's PID loop continuously corrects the steering to maintain a perfectly straight trajectory along each track segment.
+**Footprint Stopping (Final Lap):**
+```
+Margin = Position_Error_mm + Heading_Projected_Error_mm + Braking_Uncertainty_mm
+Target = Straight_Lengths[0] − 255 mm (robot length) − Margin
+```
 
-2. **Encoder-Based Distance Tracking** — Motor encoder pulses are counted to measure distance traveled. This allows precise detection of when the vehicle has reached a corner.
+### 4.4 Raspberry Pi Vision Pipeline (Python + OpenCV)
 
-3. **Wall Detection via Ultrasonic** — Side-mounted ultrasonic sensors detect track walls to maintain centering and trigger cornering sequences.
+```python
+# Simplified pipeline overview
+frame = camera.read()
+frame_hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
-4. **90° Turn Execution** — Upon reaching a corner, the Teensy executes a pre-calibrated 90° turn using IMU heading data, then resumes straight-line PID control.
+# Green pillar detection
+green_mask = cv2.inRange(frame_hsv, GREEN_LOWER=[46,61,57], GREEN_UPPER=[136,255,196])
 
-5. **Lap Counting** — The total encoder count tracks laps completed. After 12 turns (3 laps × 4 corners), the vehicle stops.
+# Red pillar detection (dual range — red wraps at HSV 0/180)
+red_mask1 = cv2.inRange(frame_hsv, [0,100,50],   [10,255,255])
+red_mask2 = cv2.inRange(frame_hsv, [160,100,50],  [180,255,255])
+red_mask = red_mask1 | red_mask2
 
----
+# For each contour found:
+#   - Reject if area < 800 px²
+#   - Reject if polygon corners < 4
+#   - Reject if width > height (not upright)
+#   - Compute distance: d_mm = (fx × REAL_WIDTH_50mm) / pixel_width
+#   - Send color + distance to Teensy via serial
+```
 
-## 6. 🔴 Obstacle Challenge Strategy
-
-In the **Obstacle Challenge**, colored traffic sign pillars (red and green) are placed randomly on the track. The vehicle must pass each pillar on the correct side.
-
-**Our Approach:**
-
-1. **Color Segmentation** — The Pi 5 uses calibrated HSV thresholds to isolate red and green pillars from the camera frame.
-
-2. **Contour Analysis** — OpenCV identifies pillar bounding boxes, calculates centroid positions, and determines the pillar's lateral position relative to the vehicle.
-
-3. **Decision Logic:**
-   - 🟢 **Green pillar** → Pass on the **left** side
-   - 🔴 **Red pillar** → Pass on the **right** side
-
-4. **Steering Command** — The Pi computes the required steering angle and transmits it to the Teensy, which smoothly adjusts the Ackermann servo.
-
-5. **Distance-Aware Reaction** — The perspective-based distance estimation (10cm–100cm zones) allows the vehicle to begin evasive steering early enough for smooth navigation.
-
-<p align="center">
-  <img src="v-photos/cv_color_segmentation.jpeg" alt="Color segmentation — red pillar detection" width="45%"/>
-  &nbsp;&nbsp;
-  <img src="v-photos/cv_obstacle_avoidance.jpeg" alt="Obstacle avoidance — green pillar" width="45%"/>
-</p>
-<p align="center"><em>Left: Red pillar detection with obstacle distance overlay · Right: Green pillar identification and path blocked warning</em></p>
-
----
-
-## 7. 🔬 Systems Thinking & Engineering Journey
-
-Engineering is the process of intelligent compromise. Our journey was defined by rapid pivoting to overcome physical constraints, thermal limitations, and strict budget caps.
-
-### Why Raspberry Pi 5 — Not an Android Phone?
-
-Our initial attempts to use an Android phone with custom Kotlin apps resulted in:
-- ❌ Severe thermal throttling during continuous operation
-- ❌ Background OS latency killing real-time performance
-- ❌ Camera view obstruction during steering turns
-- ❌ Heavy restrictions on low-level USB serial communication
-
-**Verdict:** A phone is a consumer device, not a continuously running robotics computer. The Pi 5 gave us reliable USB access and a stable Linux environment.
-
-### Why Raspberry Pi 5 — Not an NVIDIA Jetson Nano?
-
-- ❌ Financially risky — too expensive to replace if damaged
-- ❌ Shared college lab resources restricted our development time
-- ✅ Pi 5 provided a highly capable and accessible alternative
-
-### Why Dedicated Ultrasonic Sensors — Not Camera-Only Distance?
-
-Our OpenCV surface-detection algorithms (Hough lines, perspective geometry, polygon mapping) suffered from:
-- ❌ Severe perspective flickering
-- ❌ Completely missed obstacles at 10cm range (white-on-white blending)
-- ❌ Unacceptable safety risk for collision avoidance
-
-**Verdict:** Raw acoustic reliability of ultrasonic sensors is non-negotiable for safety-critical distance measurement.
-
-### Why USB 3.0 Drive — Not microSD Card?
-
-Constant read/write cycles from Linux operations, logging, and CV processing:
-- ❌ Create major I/O bottleneck on SD cards
-- ❌ Quickly degrade SD card health and reliability
-- ✅ USB 3.0 SanDisk drive significantly improved stability and speed
-
-### Why 550 RPM Motor — Not 190 RPM?
-
-| Motor | Torque | Theoretical Lap Time | Dynamic Range |
-|-------|--------|---------------------|---------------|
-| 190 RPM | 1.6 kg·cm | ~28.59 seconds | ❌ Limited |
-| **550 RPM** | Lower | Faster | ✅ **Superior acceleration/braking** |
-
-The WRO track demands constant stopping and starting — the 550 RPM motor's dynamic acceleration capabilities were essential.
-
-### Why 1.5mm Aluminum — Not 3D-Printed Chassis?
-
-- ❌ 3D-printing a frame thin enough for our electronics would be structurally weak
-- ✅ 1.5mm aluminum provides immense rigidity and impact resistance
-- ✅ Final weight safely below 800g
+**Camera calibration:**
+- `fx = 692.00 px` (primary for distance from width)
+- `fy = 646.00 px`
+- Real pillar width: 50 mm, height: 100 mm
 
 ---
 
-## 8. 🔨 Reproducibility — How to Build
+## 5. Open Challenge Strategy
 
-We have designed this project so that any student or judge can replicate our work using accessible tools.
+The Open Challenge requires the robot to complete **3 laps** of a closed track (random clockwise or counter-clockwise direction) without hitting any walls.
 
-### Bill of Materials (BOM)
+### Strategy
 
-| # | Component | Qty | Unit Cost (₹) | Source |
-|---|-----------|:---:|---------------:|--------|
-| 1 | Raspberry Pi 5 (8GB) | 1 | ~7,500 | [Official Distributors](https://www.raspberrypi.com/) |
-| 2 | Teensy 4.1 Microcontroller | 1 | ~3,500 | [PJRC](https://www.pjrc.com/store/teensy41.html) |
-| 3 | TT Motor N25 6V 550RPM w/ Encoder | 1 | 583 | [Robu.in](https://robu.in/product/n25-6v-550rpm-metal-gear-motor-with-encoder-d-type-shaft/) |
-| 4 | MG90 Metal Gear Servo | 1 | ~200 | Local electronics |
-| 5 | BNO085 9-Axis IMU | 1 | ~800 | [Robu.in](https://robu.in/) |
-| 6 | HC-SR04 Ultrasonic Sensor | 2 | ~50 each | Local electronics |
-| 7 | USB Webcam | 1 | ~500 | Local electronics |
-| 8 | LG INR18650MJ1 3400mAh Battery | 2 | 392 each | [Robu.in](https://robu.in/product/lg-18650-mj1-3400mah-3c-li-ion-battery/) |
-| 9 | 2S 7.4V 20A BMS Board (Balanced) | 1 | 70 | [Flyrobo](https://www.flyrobo.in/2s-7.4v-8.4v-20a-18650-lithium-battery-protection-board-with-balanced-version) |
-| 10 | MINI560 5V/5A Buck Converter | 1 | 91 | [Robu.in](https://robu.in/product/mini560-dc-5v-5a-step-down-stabilized-module/) |
-| 11 | XL4015 5A DC-DC Buck Converter | 2 | 89 each | [Robu.in](https://robu.in/product/xl4015-5a-dc-dc-step-down-adjustable-power-supply-buck-module-led-with-heatsink/) |
-| 12 | 2200µF 75V Electrolytic Capacitor | 1 | ~30 | Local electronics |
-| 13 | 5-in-1 Aluminum Heat Sink (Pi 5) | 1 | 79 | [Robu.in](https://robu.in/product/5-in-1-aluminum-heat-sink-set-for-raspberry-pi-5/) |
-| 14 | Aluminum Heatsink Kit (Pi) | 1 | 18 | [Flyrobo](https://www.flyrobo.in/aluminum-heatsink-kit-for-raspberry-pi) |
-| 15 | Silicone Thermal Pad (100×22×1mm) | 1 | 68 | [Flyrobo](https://www.flyrobo.in/silicone-gasket-with-high-thermal-conductivity) |
-| 16 | 2S Buck-Boost Charging Module | 1 | 160 | [Flyrobo](https://www.flyrobo.in/2string-buck-boost-fast-charging-module) |
-| 17 | 2S Battery Capacity Display | 1 | 127 | [Flyrobo](https://www.flyrobo.in/2s-18650-lithium-battery-capacity-display-module) |
-| 18 | PBS-110 Push Button Switch (Green) | 1 | 16 | [Flyrobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green) |
-| 19 | 18AWG Teflon Wire (Red) | 1m | 48 | [Robu.in](https://robu.in/product/18awg-single-core-teflon-wire-red-high-temperature/) |
-| 20 | 22AWG PVC Wire (Green) | 1m | 10 | [Robu.in](https://robu.in/product/ul1007-22awg-pvc-electronic-wire-green/) |
-| 21 | 1.5mm Aluminum Sheet (Laser Cut) | 1 | ~300 | Local fabrication |
-| 22 | PETG 3D Printing Filament | ~100g | ~200 | Local 3D printing |
-| 23 | TPU 3D Printing Filament | ~20g | ~100 | Local 3D printing |
-| 24 | SanDisk USB 3.0 Drive | 1 | ~400 | Local electronics |
+1. **Lap 1 — Learning:** Robot drives conservatively, records `BNO085 heading`, `encoder distance`, and `corner geometry` for all 4 sections into arrays.
+2. **Laps 2 & 3 — Predictive:** Uses stored `Straight_Lengths[]` to calculate when to begin braking before corners. Speed increases to exploit the predicted map.
+3. **Final Stop:** Robot detects it has re-entered the start section after lap 3. Uses the `footprint stopping` algorithm to stop with the full 255 mm body within the start zone.
 
-### Build Instructions
+### Direction Detection
 
-**Step 1 — Mechanical Assembly**
+```
+If (Left_Distance_at_first_corner) > (Right_Distance_at_first_corner):
+    Direction = COUNTER_CLOCKWISE
+Else:
+    Direction = CLOCKWISE
+```
 
-1. Open the [`models/`](models/) folder
-2. Send the `.dxf` files from [`CNC_Files/`](models/CNC_Files/) to a laser cutter using 1.5mm aluminum sheet
-3. 3D print components from [`3D_Prints/`](models/3D_Prints/) using the material and infill settings documented in the [models README](models/README.md)
-4. Print outer tires using flexible TPU
-5. Assemble the Ackermann steering linkage with the MG90 servo
+Corner detection triggers when:
+- Front ultrasonic drops below a threshold AND
+- One side wall distance suddenly increases (wall opens into corner)
 
-**Step 2 — Electronics Wiring**
+---
 
-1. Reference the wiring diagrams in the [`schemes/`](schemes/) folder
-2. Build the 2S battery pack and wire it to the balanced BMS board
-3. Wire the MINI560 buck converter → clean 5V to Pi 5
-4. Wire the XL4015 buck converters → motor driver and servo power
-5. Connect BNO085 IMU and ultrasonic sensors to Teensy 4.1 (I2C + GPIO pins)
-6. See the [schemes README](schemes/README.md) for detailed pin mapping
+## 6. Obstacle Challenge Strategy
 
-**Step 3 — Software Compilation**
+The Obstacle Challenge adds **colored pillars** (green = keep left, red = keep right) to the track. The robot must detect and correctly pass each pillar.
 
-1. Navigate to the [`src/`](src/) directory
-2. **Teensy:** Connect via USB → Open Arduino IDE → Compile and upload the C++ firmware from [`src/control/`](src/control/)
-3. **Raspberry Pi 5:** Boot from USB 3.0 drive → Install dependencies → Run the Python vision pipeline from [`src/vision/`](src/vision/)
+### Detection Pipeline
+
+```
+Camera Frame (640×480)
+        ↓
+HSV Color Segmentation (green / red)
+        ↓
+Contour Filtering (area > 800 px², upright, ≥4 corners)
+        ↓
+Distance Estimation: d = (fx × 50mm) / pixel_width
+        ↓
+Decision:
+  GREEN pillar → steer LEFT to pass on the left side
+  RED pillar   → steer RIGHT to pass on the right side
+        ↓
+Serial command to Teensy → servo angle adjustment
+```
+
+### Parallel Parking (if applicable)
+
+Parking detection uses a combination of:
+- Ultrasonic distance change on the target side
+- TCS34725 color sensor detecting orange/blue lines on the floor
+- BNO085 heading for alignment
+
+---
+
+## 7. Systems Thinking & Engineering Journey
+
+> *"From zero components to a competition-ready autonomous vehicle — engineered entirely from scratch by three college students with limited budget, limited time, and unlimited determination."*
+
+### Key Engineering Decisions
+
+| Decision Point | Options Considered | Final Choice | Reason |
+|---------------|-------------------|--------------|--------|
+| Vision Processor | ESP32-CAM, ESP32-S3 Shark, Mobile Phone, Jetson Nano, Laptop | **Raspberry Pi 5 (8 GB)** | Best combination of Linux ecosystem, Python/OpenCV support, USB camera, GPIO, and processing power for CV tasks |
+| OS Storage | microSD card | **SanDisk USB 3.0** | Higher R/W speed, better reliability under continuous CV workload |
+| Main MCU | ESP32, Arduino Mega, STM32 | **Teensy 4.1** | 600 MHz ARM Cortex-M7, 3.3V logic, multiple hardware UARTs, hardware PWM, hardware interrupt pins — essential for 200 Hz control loop |
+| IMU | MPU-6050 (6-DOF), MPU-9250 | **BNO085** | Built-in sensor fusion processor outputs stable quaternion/yaw without user-side Kalman filtering; ARVR-stabilised mode is ideal for ground vehicles |
+| Motor | N20 (insufficient torque), 190 RPM motor | **N25 550 RPM with encoder** | Higher speed range, sufficient torque for 1 kg+ vehicle, encoder for closed-loop control |
+| Chassis | Fully 3D-printed, 1 mm aluminium | **1.5 mm aluminium laser-cut** | Best strength-to-weight ratio, compact, accurate manufacturing |
+| Wheels | Aftermarket RC wheels | **Custom PETG/TPU 3D-printed** | Weight control, exact diameter for encoder calibration, TPU tyre for traction |
+| Steering | Separate servo per wheel, 2-bar linkage | **Single MG90S + Ackermann 4-bar** | Mechanically synchronized, no controller conflict, correct tire geometry |
+| Battery | Single large Li-Po | **2× LG 18650 MJ1 in series** | Low weight (~200 g total), high quality cells, BMS protection, USB-C fast charging |
+| Vision approach | Floor detection / depth estimation via camera | **Ultrasonic sensors for distance + Camera for color** | Camera-only depth is unreliable; dedicated ultrasonic gives deterministic distance measurement |
+
+### Engineering Journey Summary
+
+The team went through **6+ major architecture revisions** over approximately 2 months:
+
+1. **ESP32-CAM attempt** — Overheating, low FPS, unreliable
+2. **ESP32-S3 Shark camera** — Stable but insufficient processing power for CV
+3. **Android phone** — USB restrictions, overheating, no reliable GPIO integration
+4. **Jetson Nano (lab)** — Available only in shared college lab; risk of damage, limited access time
+5. **Raspberry Pi 3B (borrowed)** — Insufficient RAM for Pi + OpenCV + Python concurrently
+6. **Raspberry Pi 5 (8 GB) — Final** — All requirements met
+
+All development happened **after college hours**, with the team building a test track on a rooftop, working around exam schedules, internships, and other academic commitments. Every component was hand-selected by comparing datasheets, weight, cost, and availability across Indian suppliers.
+
+---
+
+## 8. Reproducibility — How to Build & Run
+
+### Bill of Materials (Full BOM)
+
+| # | Component | Specification | Supplier Link |
+|---|-----------|---------------|--------------|
+| 1 | Teensy 4.1 | NXP i.MX RT1062, 600 MHz, 3.3V | [robu.in](https://robu.in/product/buy-teensy-4-1-development-board) |
+| 2 | Raspberry Pi 5 | 8 GB RAM | [robu.in](https://robu.in/product/raspberry-pi-5-model-8gb) |
+| 3 | N25 Motor + Encoder | 6V, 550 RPM, D-type shaft | [robu.in](https://robu.in/product/n25-6v-550rpm-metal-gear-motor-with-encoder-d-type-shaft/) |
+| 4 | Cytron MDD3A Motor Driver | 3A, 4–16V, 2-channel | [evelta.com](https://evelta.com/mdd3a-3amp-4v-16v-dc-motor-driver-2-channels/) |
+| 5 | BNO085 IMU | 9-DOF, Adafruit breakout | [robu.in](https://robu.in/product/adafruit-9-dof-orientation-fusion-bno080-stemma-qt) |
+| 6 | HC-SR04 Ultrasonic (×3) | 2 cm – 4 m range | [quartzcomponents.com](https://quartzcomponents.com/products/hc-sr04-ultrasonic-sensor-module) |
+| 7 | TCS34725 RGB Sensor | I2C color sensor | [tomsonelectronics.com](https://www.tomsonelectronics.com/products/colour-sensor-rgb-tcs34725) |
+| 8 | MG90S Servo | Metal gear, 180° | [robu.in](https://robu.in/product/mg90s-9g-servo-metal-gear) |
+| 9 | Logitech C920 Camera | 1080p, USB | Standard retail |
+| 10 | LG 18650 MJ1 Battery (×2) | 3400 mAh, 3.7V, 3C | [robu.in](https://robu.in/product/lg-18650-mj1-3400mah-3c-li-ion-battery/) |
+| 11 | 2S BMS Board (20A + Balance) | 7.4–8.4V, overcharge/discharge protection | [flyrobo.in](https://www.flyrobo.in/2s-7.4v-8.4v-20a-18650-lithium-battery-protection-board-with-balanced-version) |
+| 12 | Fast Charging Board (USB-C) | 2-string buck-boost | [flyrobo.in](https://www.flyrobo.in/2string-buck-boost-fast-charging-module) |
+| 13 | Battery Display Module | 2S 18650 capacity indicator | [flyrobo.in](https://www.flyrobo.in/2s-18650-lithium-battery-capacity-display-module) |
+| 14 | MINI560 Buck Converter | 5V / 5A, low-noise | [robu.in](https://robu.in/product/mini560-dc-5v-5a-step-down-stabilized-module/) |
+| 15 | XL4015 Buck Converter (×2) | 5A step-down, adjustable | [robu.in](https://robu.in/product/xl4015-5a-dc-dc-step-down-adjustable-power-supply-buck-module-led-with-heatsink/) |
+| 16 | PBS-110 Push Button Switch | Green, momentary | [flyrobo.in](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green) |
+| 17 | 1.5 mm Aluminium Sheet | Laser-cut chassis | Local fabrication shop |
+| 18 | Raspberry Pi 5 Heatsink | Aluminium 5-in-1 kit | [robu.in](https://robu.in/product/5-in-1-aluminum-heat-sink-set-for-raspberry-pi-5/) |
+| 19 | 18 AWG Teflon Wire (Red) | High-temp power wiring | [robu.in](https://robu.in/product/18awg-single-core-teflon-wire-red-high-temperature/) |
+| 20 | 22 AWG PVC Wire (Green) | Signal wiring | [robu.in](https://robu.in/product/ul1007-22awg-pvc-electronic-wire-green/) |
+
+### Software Dependencies
+
+**Raspberry Pi (Python 3):**
+```bash
+pip install opencv-python pyserial numpy
+```
+
+**Teensy (Arduino IDE libraries):**
+- `SparkFun BNO080 Cortex Based IMU` (BNO085)
+- `Adafruit TCS34725`
+- `Servo` (built-in Arduino)
+- `TeensyEncoder` or interrupt-based encoder
+
+### Running the Code
 
 ```bash
-# On the Raspberry Pi 5
-pip install opencv-python pyserial numpy flask
-cd src/vision/
-python main.py
+# 1. Flash Teensy
+#    Open src/Teensy/wro2026_open_challenge.ino in Arduino IDE
+#    Select Board: Teensy 4.1, CPU Speed: 600 MHz
+#    Upload via USB
+
+# 2. Set up Raspberry Pi
+#    Boot Raspberry Pi 5 with Raspberry Pi OS (64-bit)
+#    Enable UART: add "enable_uart=1" to /boot/config.txt
+#    Connect UART: Pi GPIO14(TX)→Teensy Pin0(RX), Pi GPIO15(RX)→Teensy Pin1(TX)
+
+# 3. Run vision script
+python3 src/RaspberryPi/wro2026_obstacle_pi.py
+
+# 4. Start run
+#    Send '1' via Teensy serial monitor (or hardware button)
+#    Send '2' to emergency stop
 ```
 
 ---
 
-## 9. 👥 About the Team
-
-We are **UWR Error 404**, a passionate three-person robotics team from **KMEA Engineering College**, Kerala, India.
+## 9. About the Team
 
 <p align="center">
-  <img src="t-photos/team_official.jpeg" alt="Team UWR Error 404 — Official Photo" width="60%"/>
+  <img src="t-photos/team.jpg" alt="Team UWR Error 404" width="500"/>
 </p>
-<p align="center"><em>Team UWR Error 404 at KMEA Engineering College</em></p>
 
-| Member | Role | Highlights |
-|--------|------|------------|
-| **Devanarayanan A** (D5 Tech) | Team Lead & Hardware Architect | NASA Space Apps recognition · Tech education community with 100K+ YouTube subscribers · [YouTube Channel](https://www.youtube.com/@D5Tech) |
-| **Arjun Binoj** | Lead Mechanical Engineer | Chassis development · Ackermann steering geometry · Drivetrain optimization · Vehicle stability engineering |
-| **Zanin P. Zacharia** | Lead Software Engineer | Computer vision · AI logic · Embedded microcontrollers · ROS 2 framework enthusiast |
-
-Together, we leverage our past experience as **SAUVC finalists** — representing India in international underwater robotics — to engineer highly robust, competition-ready autonomous systems.
-
-<p align="center">
-  <img src="t-photos/team_fun.jpeg" alt="Team UWR Error 404 — Fun Photo" width="45%"/>
-</p>
-<p align="center"><em>Team fun photo 😄</em></p>
+**Team Name:** UWR Error 404  
+**Team Number:** 1021  
+**Institution:** KMEA Engineering College, Kerala, India  
+**Programme:** B.Tech Robotics & Automation (Semester 5)
 
 ---
 
-## 10. 📁 Repository Structure
+### Devanarayanan A — Team Lead | Hardware & Software Architect
+
+- Project management, planning, core hardware/software development
+- YouTube creator at [D5 Tech](https://www.youtube.com/@D5Tech) — 1 lakh+ subscribers, 2 crore+ views, 300+ videos, 6+ years
+- Featured by YouTube Originals for robotics & electronics content
+- **India Book of Records holder**
+- **NASA Space Apps 2025** — First Prize Winner & Global Nominee (100,000+ participants, 185+ countries)
+- NASA Space Apps 2024 — Global Certificate recipient
+- **SAUVC Finalist** — Represented India in international underwater robotics at Singapore (1st year)
+- Finalist at multiple programs by IIT Madras & IIT Bombay
+- **Best Paper Award, ICAME 2026, SRM University** — Top 60 of 750+ M.Tech, PhD & industry researcher submissions: *"Development of an Adaptive Hexapod Robot for Multi-Terrain Mobility"*
+- 30+ freelance hardware & software projects
+- 70+ certificates including global & international recognitions
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Devanarayanan_A-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/devanarayanan-a-d5tech/)
+[![YouTube](https://img.shields.io/badge/YouTube-D5_Tech-red?style=flat-square&logo=youtube)](https://www.youtube.com/@D5Tech)
+[![Instagram](https://img.shields.io/badge/Instagram-d5tech-E1306C?style=flat-square&logo=instagram)](https://www.instagram.com/d5tech/)
+
+---
+
+### Arjun Binoj — Mechanical Design & Electronics Integration
+
+- Chassis design, Ackermann steering, rear-wheel drive system, wheel & drivetrain selection
+- Component placement, centre-of-gravity analysis
+- CAD modelling, prototyping, testing, and iterative mechanical improvements
+- Electronics integration across Raspberry Pi, motor controller, sensors
+
+**Role:** Mechanical Design • Vehicle Architecture • Drive & Steering System • Electronics Integration • Prototyping & Testing
+
+---
+
+### Zanin P. Zacharia — Embedded Systems & Software
+
+- Passionate about microcontrollers, sensors, ROS 2, computer vision, and AI
+- Embedded systems development, sensor integration, robotics software
+- Interested in mechatronics and autonomous robotics systems
+- Long-term goal: Mechatronics Engineer
+
+**Role:** Embedded Firmware • Sensor Drivers • Software Architecture • Algorithm Development
+
+---
+
+## 10. Repository Structure
 
 ```
 WRO-2026-Future-Engineers-UWR-Error-404/
 │
-├── 📄 README.md              ← You are here
-├── 📄 .gitignore              ← Git ignore rules
+├── README.md                           ← This file — complete project documentation
 │
-├── 📁 src/                    ← Source code
-│   ├── 📁 control/           ← Teensy 4.1 firmware (C++)
-│   ├── 📁 vision/            ← Raspberry Pi 5 vision pipeline (Python)
-│   ├── 📁 mobile_app/        ← Android companion app (APK)
-│   └── 📁 test/              ← Test scripts & calibration
+├── t-photos/                           ← Team photographs
+│   ├── team.jpg                        ← Official team photo
+│   └── working.jpg                     ← Team working photo
 │
-├── 📁 models/                 ← CAD files & 3D models
-│   ├── 📁 3D_Prints/         ← STL files for 3D-printed components
-│   └── 📁 CNC_Files/         ← DXF files for laser-cut chassis
+├── v-photos/                           ← Vehicle photographs (6 standard views)
+│   ├── front.jpg
+│   ├── back.jpg
+│   ├── left.jpg
+│   ├── right.jpg
+│   ├── top.jpg
+│   ├── bottom.jpg
+│   └── perspective.jpg
 │
-├── 📁 schemes/                ← Wiring diagrams & schematics
+├── video/
+│   └── video.md                        ← Link to driving demonstration video
 │
-├── 📁 v-photos/               ← Vehicle photos (6 standard views + extras)
-├── 📁 t-photos/               ← Team photos (official + fun)
-├── 📁 video/                  ← Driving demonstration video link
-└── 📁 other/                  ← Supplementary documentation
+├── src/
+│   ├── Teensy/
+│   │   ├── wro2026_open_challenge.ino  ← Open Challenge firmware (C++)
+│   │   └── wro2026_obstacle_challenge.ino ← Obstacle Challenge firmware (C++)
+│   └── RaspberryPi/
+│       ├── wro2026_obstacle_pi.py      ← Main obstacle vision script (Python)
+│       ├── colour_detection.py         ← Color detection module
+│       ├── stream_server.py            ← Flask debug stream server
+│       ├── open_challenge_pi_v1.py     ← Open challenge Pi script v1
+│       └── open_challenge_pi_v2.py     ← Open challenge Pi script v2
+│
+├── schemes/
+│   └── wiring_diagram.md               ← Complete electrical schematic description
+│
+├── models/
+│   └── README.md                       ← 3D model descriptions (chassis, wheels, mounts)
+│
+└── other/
+    ├── engineering_journal.md          ← Full engineering journey narrative
+    └── calibration_data.md             ← All sensor & motor calibration values
 ```
 
 ---
 
 <p align="center">
-  <strong>Built with ❤️ by UWR Error 404</strong><br/>
-  KMEA Engineering College · Kerala, India 🇮🇳<br/>
-  WRO 2026 Future Engineers
+  <em>Built with 💙 by Team UWR Error 404 — Kerala, India — WRO 2026</em><br/>
+  <em>"Error 404: Sleep Not Found" — because autonomous vehicles don't build themselves at 3 AM.</em>
 </p>
