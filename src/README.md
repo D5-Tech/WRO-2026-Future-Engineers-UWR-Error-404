@@ -64,6 +64,11 @@ python3 src/RaspberryPi/stream_server.py
 
 ## UART Communication Protocol
 
+<p align="center">
+  <img src="../other/photos/serial_control_terminal.jpg" alt="Terminal session running the Pi-side serial control script against the Teensy" width="55%"/>
+</p>
+<p align="center"><em>Bench test of the Pi→Teensy serial link: the script's own header documents the START / START L / START R / STOP / PING / CAL command set and the one-time UART setup on the Pi.</em></p>
+
 **Raspberry Pi → Teensy (Commands):**
 ```
 "GO"         ← Start autonomous run

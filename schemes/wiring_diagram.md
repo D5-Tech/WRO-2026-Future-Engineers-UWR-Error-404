@@ -164,6 +164,10 @@ I2C Address: **0x29** (no conflict with BNO085 at 0x4A)
 
 ## Cytron MDD3A Motor Driver Connections
 
+<p align="center">
+  <img src="../other/photos/mdd3a_motor_driver.jpg" alt="Cytron MDD3A motor driver board, top view with labeled pins" width="45%"/>
+</p>
+
 ### Control (from Teensy)
 | MDD3A Pin | Connection |
 |-----------|-----------|

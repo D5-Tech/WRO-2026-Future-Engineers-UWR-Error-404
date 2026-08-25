@@ -641,7 +641,9 @@ WRO-2026-Future-Engineers-UWR-Error-404/
 │
 ├── t-photos/                           ← Team photographs
 │   ├── team.jpg                        ← Official team photo
-│   └── working.jpg                     ← Team working photo
+│   ├── working.jpg                     ← Team working photo
+│   ├── devanarayanan.jpg               ← Individual photo — Devanarayanan A
+│   └── zanin.jpeg                      ← Individual photo — Zanin P. Zacharia
 │
 ├── v-photos/                           ← Vehicle photographs (6 standard views + CV evidence)
 │   ├── front.jpg / back.jpg / left.jpg / right.jpg / top.jpg / bottom.jpg / perspective.jpg
@@ -676,15 +678,17 @@ WRO-2026-Future-Engineers-UWR-Error-404/
 │   ├── README.md                       ← 3D model descriptions (chassis, wheels, mounts)
 │   ├── 3D_Prints/
 │   │   └── new chasis complete (Assembly).stl  ← Full printable chassis assembly
-│   └── CNC_Files/
-│       ├── new chasis555.dxf           ← Main chassis plate (laser-cut)
-│       ├── STEER TOP new 555.dxf       ← Steering deck plate (laser-cut)
-│       └── otor mount 555.dxf          ← Motor mount bracket (laser-cut)
+│   ├── CNC_Files/
+│   │   ├── new chasis555.dxf           ← Main chassis plate (laser-cut)
+│   │   ├── STEER TOP new 555.dxf       ← Steering deck plate (laser-cut)
+│   │   └── otor mount 555.dxf          ← Motor mount bracket (laser-cut)
+│   └── renders/                        ← CAD screenshots + printed-part photos of each component
 │
 └── other/
     ├── README.md
     ├── engineering_journal.md          ← Full engineering journey narrative
-    └── calibration_data.md             ← All sensor & motor calibration values
+    ├── calibration_data.md             ← All sensor & motor calibration values
+    └── photos/                         ← Evidence photos referenced from the journal
 ```
 
 ---

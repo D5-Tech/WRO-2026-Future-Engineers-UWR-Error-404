@@ -17,7 +17,13 @@
 
 ---
 
-## Team Members
+## Individual Team Members
+
+<p align="center">
+  <img src="devanarayanan.jpg" alt="Devanarayanan A" width="32%"/>
+  &nbsp;
+  <img src="zanin.jpeg" alt="Zanin P. Zacharia" width="32%"/>
+</p>
 
 | Name | Role |
 |------|------|
@@ -26,3 +32,5 @@
 | **Zanin P. Zacharia** (Kollam) | Embedded Systems & Software Development |
 
 All three members are B.Tech students in Robotics & Automation Engineering, Semester 5, at **KMEA Engineering College**, Kerala, India.
+
+> An individual photo for Arjun Binoj is not yet available in this folder — add `arjun.jpg` here and it will complete the set.

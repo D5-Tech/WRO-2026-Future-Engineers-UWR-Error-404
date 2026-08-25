@@ -67,6 +67,11 @@ The vision processor was the most challenging component to select. We went throu
 **Concept:** Jetson Nano is ideal for CV workloads — GPU-accelerated inference, Linux, GPIO  
 **Issues:** College lab Jetson Nanos were already in use by other senior projects. Risk of damage = cost to replace. Limited lab access hours (closed after 5:30 PM — when we had free time).
 
+<p align="center">
+  <img src="photos/board_comparison.jpg" alt="Teensy 4.1, ESP32-S3-WROOM-2, and Raspberry Pi 5 side by side" width="70%"/>
+</p>
+<p align="center"><em>Three of the boards actually on the bench during selection — Teensy 4.1 (left), ESP32-S3-WROOM-2 module (centre), Raspberry Pi 5 with active cooler (right).</em></p>
+
 ### Iteration 6: Raspberry Pi 5 (8 GB) — **SELECTED** ✅
 **Status:** ✅ Final solution  
 **Source:** Borrowed from a college friend + later acquired  
@@ -112,6 +117,11 @@ The vision processor was the most challenging component to select. We went throu
 - MPU-6050 — 6-DOF only (no magnetometer); heading drift significant over 3 laps
 - MPU-9250 — 9-DOF but requires user-side Kalman/Madgwick filter implementation
 - **BNO085** ✅ — Internal SHTP DSP handles sensor fusion; outputs stable quaternion + Euler angles
+
+<p align="center">
+  <img src="photos/bno085_imu.jpg" alt="BNO085 9-DOF IMU breakout wired to the Teensy" width="45%"/>
+</p>
+<p align="center"><em>The BNO085 breakout with VIN/GND/SCL/SDA leads soldered directly to the board pads.</em></p>
 
 **Why BNO085 specifically:**
 - ARVR Stabilised Game Rotation Vector mode is optimal for ground vehicles (suppresses gravity noise)
@@ -185,6 +195,19 @@ The WRO track is 3m × 3m with colored walls — which is approximately 10 ft ×
 **Solution:** A team member's home rooftop  
 We printed a scaled WRO track layout on paper, set up colored wall sections, and conducted all development testing on the rooftop after college hours — including nighttime testing sessions with portable LED lighting.
 
+<p align="center">
+  <img src="photos/test_track_setup.jpg" alt="Printed WRO track layout with obstacle pillars on the rooftop" width="48%"/>
+  &nbsp;
+  <img src="photos/test_track_obstacles.jpg" alt="Test track with multiple green and red obstacle pillars placed" width="48%"/>
+</p>
+<p align="center"><em>The rooftop test track — printed section markings and hand-made obstacle pillars used for every development run.</em></p>
+
+We could not afford commercial obstacle pillars during early development, so we hand-built our own from card stock, painted red and green to the WRO colour spec, for HSV threshold tuning before switching to the final pillar design:
+
+<p align="center">
+  <img src="photos/handmade_test_pillars.jpg" alt="Hand-made cardboard obstacle pillars painted red and green" width="55%"/>
+</p>
+
 ---
 
 ## Phase 10: Vision Algorithm Development
@@ -237,6 +260,11 @@ During testing, the main motor driver PCB had a soldering joint failure — the 
 1. Used a sharp blade to expose fresh copper on the PCB trace beneath the lifted pad
 2. Soldered a bridge wire to the exposed trace
 3. Insulated with heat-shrink
+
+<p align="center">
+  <img src="photos/pcb_trace_repair.jpg" alt="Bridge wire soldered to exposed copper trace after a lifted pad repair" width="55%"/>
+</p>
+<p align="center"><em>The exposed-copper bridge repair on the driver board — visible scraped trace with the new wire soldered directly to it.</em></p>
 
 This repair restored full functionality. This reflects our engineering philosophy: solve the problem with available resources rather than waiting for ideal conditions.
 

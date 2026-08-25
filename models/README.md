@@ -74,18 +74,45 @@ All structural and mechanical components of the UWR Error 404 autonomous vehicle
 
 ---
 
-## 3D Design Images
+## 3D Design Renders
 
-Design renders and photos of the 3D-printed components are available in `Images_and_videos/`:
+CAD screenshots of the individual custom parts, and photos of the printed results, are in `renders/`:
+
+<p align="center">
+  <img src="renders/chassis_plate_cad.jpg" alt="Main chassis plate CAD render" width="70%"/>
+</p>
+<p align="center"><em>Main chassis plate (Component 1) — CAD render showing the motor mount cutout, spacer holes, and steering clearance before laser-cutting.</em></p>
+
+<p align="center">
+  <img src="renders/steering_knuckle_cad.png" alt="Steering knuckle CAD render" width="32%"/>
+  &nbsp;
+  <img src="renders/steering_link_cad.png" alt="Steering link CAD render" width="32%"/>
+  &nbsp;
+  <img src="renders/transmission_gear_cad.png" alt="Transmission gear CAD render" width="32%"/>
+</p>
+<p align="center"><em>Left to right: steering knuckle (Component 6), steering link (Component 7), transmission gear (Component 3) — all PETG, 100% infill.</em></p>
+
+<p align="center">
+  <img src="renders/servo_mount_cad.png" alt="Servo mount bracket CAD render" width="60%"/>
+</p>
+<p align="center"><em>MG90S servo mount bracket, part of the upper steering deck assembly.</em></p>
+
+<p align="center">
+  <img src="renders/petg_wheel_tpu_tyre.jpg" alt="PETG wheel with TPU tyre pressed on" width="48%"/>
+  &nbsp;
+  <img src="renders/wheel_batch_petg_tpu.jpg" alt="Batch of printed PETG wheel bodies and TPU tyre rings" width="48%"/>
+</p>
+<p align="center"><em>The dual-material wheel (Component 5): spoked PETG wheel body with a separately printed flexible TPU tyre ring pressed onto the rim.</em></p>
 
 | File | Description |
 |------|-------------|
-| `3dDising2.png` | Full vehicle CAD render — front view |
-| `3dDising4.png` | CAD exploded view |
-| `3dDising5.png` | Wheel and tyre detail |
-| `3dDising6.png` | Steering mechanism detail |
-| `3dPrintedTPUcostumTyre wheel.jpg` | Physical TPU tyre on PETG wheel |
-| `Tpuwheel2.jpg` | Wheel comparison |
+| `renders/chassis_plate_cad.jpg` | Main chassis plate — CAD render |
+| `renders/steering_knuckle_cad.png` | Steering knuckle — CAD render |
+| `renders/steering_link_cad.png` | Steering link (servo horn → knuckle) — CAD render |
+| `renders/transmission_gear_cad.png` | Transmission gear (20-tooth spur) — CAD render |
+| `renders/servo_mount_cad.png` | MG90S servo mount bracket — CAD render |
+| `renders/petg_wheel_tpu_tyre.jpg` | Physical TPU tyre pressed onto a PETG wheel body |
+| `renders/wheel_batch_petg_tpu.jpg` | Batch of printed wheel bodies and tyre rings |
 
 ---
 
