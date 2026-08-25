@@ -131,6 +131,11 @@ Brake_Distance = v² / (2 × a_safe)
 | Focal length fx | 692.00 px |
 | Focal length fy | 646.00 px |
 
+<p align="center">
+  <img src="photos/camera_fx_fy_calibration.png" alt="Live overlay confirming fx and fy calibration values on a real pillar frame" width="45%"/>
+</p>
+<p align="center"><em>Live debug overlay on an actual captured frame confirming these are measured, in-use values (not just documented ones) — pixel bounding box size and the fx/fy constants are printed directly on the video feed.</em></p>
+
 > `fx` is used as the primary constant for distance calculation from object width.
 
 **Distance formula:**

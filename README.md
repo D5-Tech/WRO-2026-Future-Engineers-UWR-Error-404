@@ -330,6 +330,11 @@ The Teensy firmware implements a **real-time state machine** with three scheduli
 └─────────────────────────────────────────────────────────┘
 ```
 
+<p align="center">
+  <img src="other/photos/telemetry_hud_live.png" alt="Live telemetry HUD showing mode, steering, ultrasonic ranges, yaw, odometry, RPM and servo value" width="55%"/>
+</p>
+<p align="center"><em>Live telemetry overlay pulled straight from this loop: mode/steer/speed, safety flags, all three ultrasonic ranges (<code>US L2500 F2500 R2500</code>), BNO085 yaw, encoder odometer, motor RPM, and current servo command — the exact fields described above, on an actual bench run.</em></p>
+
 ### 4.2 State Machine (Open Challenge)
 
 ```
@@ -474,6 +479,13 @@ Decision:
         ↓
 Serial command to Teensy → servo angle adjustment
 ```
+
+<p align="center">
+  <img src="other/photos/multi_pillar_distance_detection.png" alt="Live detection of three pillars with per-pillar distance readout" width="48%"/>
+  &nbsp;
+  <img src="other/photos/state_machine_pass_decisions.png" alt="Live HUD showing lap/corner state, FPS, and per-pillar pass-side decisions" width="48%"/>
+</p>
+<p align="center"><em>Left: three pillars detected in one frame with individual distance readouts (cm). Right: the live run HUD — lap/corner state, FPS, and the actual pass-left/pass-right decision printed per pillar (<code>#1 84cm pass:L</code>).</em></p>
 
 ### Parallel Parking (if applicable)
 
