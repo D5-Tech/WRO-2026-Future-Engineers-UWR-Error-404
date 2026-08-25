@@ -1,33 +1,41 @@
-# 🎬 Driving Demonstration Video
+# 🎬 Driving Demonstration Videos
 
-## Performance Video
+## Open Challenge — 3 Laps Demonstration
 
-> **Video link will be added once the driving demonstration is recorded.**
+> **Video showing the robot completing 3 laps of the WRO track autonomously.**
 
-<!-- 
-📌 INSTRUCTIONS: Replace the placeholder below with your YouTube video link.
-    Format: https://youtu.be/YOUR_VIDEO_ID
-    
-    The video should demonstrate:
-    1. Open Challenge — 3 laps of autonomous navigation
-    2. Obstacle Challenge — autonomous obstacle avoidance with red/green pillars
--->
-
-🔗 **Video URL:** `[To be updated]`
+📹 **[Watch Open Challenge Demo on YouTube](https://youtube.com/)**  
+*(Video will be linked here after upload)*
 
 ---
 
-### What the Video Demonstrates
+## Obstacle Challenge — Pillar Avoidance Demonstration
 
-| Challenge | Description |
-|-----------|-------------|
-| **Open Challenge** | The vehicle autonomously completes 3 laps around the WRO track, navigating corners using IMU-guided heading correction and encoder-based distance tracking. |
-| **Obstacle Challenge** | The vehicle detects red and green traffic sign pillars using OpenCV color segmentation, dynamically adjusting its path to pass on the correct side of each obstacle. |
+> **Video showing the robot detecting and correctly passing green and red pillars.**
 
-### Technical Highlights Shown
+📹 **[Watch Obstacle Challenge Demo on YouTube](https://youtube.com/)**  
+*(Video will be linked here after upload)*
 
-- 🧠 Dual-brain architecture (Raspberry Pi 5 + Teensy 4.1) working in real-time
-- 📷 Live OpenCV color segmentation and contour detection
-- 🔄 PID-controlled straight-line driving and precise cornering
-- ⚡ Hardware-interrupt emergency stopping via ultrasonic sensors
-- 🏎️ Ackermann steering geometry enabling 45° turning angles
+---
+
+## Build Process Timelapse
+
+> **Timelapse showing the full build process of the robot from chassis to completion.**
+
+📹 **Build process videos are available in the `Images_and_videos/` folder:**
+- `carBuld.mp4` — Main build video
+- `carBuld2.mp4` — Electronics integration
+- `workvdo1.mp4` — Testing session 1
+- `workvdo2.mp4` — Testing session 2
+
+---
+
+## Local Video Files
+
+The `Images_and_videos/` directory also contains:
+- `openLoopChallenge/openChallenceComplication_Vdio.mp4` — Open loop challenge compilation video
+- `Images_and_videos/VID_20260807_195553.mp4` — Hardware testing footage
+
+---
+
+*Team UWR Error 404 — WRO 2026 Future Engineers — India*

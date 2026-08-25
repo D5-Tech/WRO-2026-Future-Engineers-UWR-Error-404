@@ -1,46 +1,88 @@
 # 💻 Source Code
 
-This directory contains all software powering the UWR Error 404 autonomous vehicle. The codebase is organized by processing layer, reflecting our **dual-brain architecture**.
+## Overview
 
-## Directory Structure
+The robot uses a **dual-brain architecture** with two separate codebases:
 
+| Brain | Hardware | Language | Folder |
+|-------|----------|----------|--------|
+| Low-Level Control | Teensy 4.1 | C++ / Arduino | `Teensy/` |
+| High-Level Vision | Raspberry Pi 5 | Python 3 + OpenCV | `RaspberryPi/` |
+
+---
+
+## Teensy/ — Firmware (C++ / Arduino)
+
+| File | Challenge | Description |
+|------|-----------|-------------|
+| `wro2026_open_challenge.ino` | Open Challenge | Full 3-lap state machine, BNO085 heading control, encoder odometry, Ackermann steering, predictive corner braking, footprint stopping |
+| `wro2026_obstacle_challenge.ino` | Obstacle Challenge | All open challenge features + obstacle pillar reaction from Raspberry Pi color commands |
+
+### Teensy Dependencies (Arduino IDE Libraries)
 ```
-src/
-├── control/        # Teensy 4.1 — Low-level real-time motor control (C++)
-├── vision/         # Raspberry Pi 5 — High-level computer vision & AI (Python)
-├── mobile_app/     # Android companion app for testing & diagnostics
-└── test/           # Test scripts and calibration utilities
-```
-
-## Architecture Overview
-
-| Layer | Hardware | Language | Responsibility |
-|-------|----------|----------|----------------|
-| **High-Level** | Raspberry Pi 5 (8GB) | Python 3 | OpenCV vision processing, color segmentation, trajectory planning, serial command dispatch |
-| **Low-Level** | Teensy 4.1 | C++ (Arduino) | PID motor control, IMU heading correction, encoder tracking, servo steering, hardware interrupts |
-
-## Communication Protocol
-
-The Raspberry Pi 5 communicates with the Teensy 4.1 via **USB Serial (UART)** at **500,000 baud**, using a custom CRC-validated packet protocol to ensure data integrity at high speeds.
-
-```
-Pi 5  ──── USB Serial (500K baud) ────→  Teensy 4.1
-      ←─── Status / Sensor feedback ────
+SparkFun BNO080 Cortex Based IMU  — BNO085 sensor fusion
+Adafruit TCS34725                 — RGB color sensor
+Servo (built-in Arduino)          — MG90S steering servo
 ```
 
-## Dependencies
+**Board settings (Arduino IDE):**
+- Board: Teensy 4.1
+- CPU Speed: 600 MHz
+- USB Type: Serial
+- Optimize: Faster
 
-### Raspberry Pi 5 (Python)
+---
+
+## RaspberryPi/ — Vision Scripts (Python 3)
+
+| File | Challenge | Description |
+|------|-----------|-------------|
+| `wro2026_obstacle_pi.py` | Obstacle Challenge | Main vision script — color segmentation, pillar detection, distance estimation, serial command to Teensy |
+| `colour_detection.py` | Both | Standalone color detection module — HSV thresholding, contour filtering, distance calculation |
+| `stream_server.py` | Debug | Flask-based debug server — streams annotated camera frames to browser for tuning |
+| `open_challenge_pi_v1.py` | Open Challenge | Open challenge Pi-side script version 1 |
+| `open_challenge_pi_v2.py` | Open Challenge | Open challenge Pi-side script version 2 (refined) |
+
+### Python Dependencies
 ```bash
-pip install opencv-python pyserial numpy
+pip install opencv-python pyserial numpy flask
 ```
 
-### Teensy 4.1 (Arduino IDE)
-- **Board:** Teensy 4.1 via [Teensyduino](https://www.pjrc.com/teensy/teensyduino.html)
-- **Libraries:** Wire (I2C), Servo, Encoder, Adafruit BNO08x
+### Running on Raspberry Pi
+```bash
+# Enable UART in /boot/config.txt:
+# enable_uart=1
 
-## Quick Start
+# Run obstacle challenge
+python3 src/RaspberryPi/wro2026_obstacle_pi.py
 
-1. **Upload Teensy code:** Open `control/` in Arduino IDE → Compile → Upload to Teensy 4.1
-2. **Set up Pi environment:** SSH into Pi 5 → Navigate to `vision/` → Install dependencies
-3. **Run:** Execute the main Python vision script to begin autonomous operation
+# Debug stream (open browser at http://<pi-ip>:5000)
+python3 src/RaspberryPi/stream_server.py
+```
+
+---
+
+## UART Communication Protocol
+
+**Raspberry Pi → Teensy (Commands):**
+```
+"GO"         ← Start autonomous run
+"STOP"       ← Emergency stop
+"LEFT:XX"    ← Steer left by XX degrees
+"RIGHT:XX"   ← Steer right by XX degrees
+"GREEN:XXX"  ← Green pillar detected at XXX mm
+"RED:XXX"    ← Red pillar detected at XXX mm
+```
+
+**Teensy → Raspberry Pi (Telemetry):**
+```
+"H:XXX.X"    ← Current heading (degrees)
+"V:X.XXX"    ← Current velocity (m/s)
+"D:XXXXX"    ← Total distance (mm)
+"L:XXX"      ← Left ultrasonic (mm)
+"R:XXX"      ← Right ultrasonic (mm)
+"F:XXX"      ← Front ultrasonic (mm)
+"S:XX"       ← Current state ID
+```
+
+**UART settings:** 115200 baud, 8N1, no hardware flow control.
